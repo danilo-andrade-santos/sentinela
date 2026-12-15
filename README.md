@@ -50,7 +50,7 @@ O projeto é aberto, reprogramável e de baixo custo. Acompanha todo o caminho d
 - **Servidor web:** o site fica no cartão SD e é servido pelo Wi-Fi do painel, para até 2 acessos ao mesmo tempo. Os dados são atualizados a cada 0,5 s.
 - **Calculadora de oficina:** conicidade, usinagem e RPM. Roda no celular, sem internet.
 
-## Estrutura do repositório:
+## Estrutura do repositorio:
 
 ```
 sentinela/
