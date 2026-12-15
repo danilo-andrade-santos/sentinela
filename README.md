@@ -118,6 +118,16 @@ O arquivo `docs/codigo_esp32.zip`, usado pelo botão de download do site, não c
 - Integrantes: Danilo Andrade Santos, Gabriel Nunes da Silva, Livia Santana
 - Orientadores: João Meire, Luiz Carlos (Coordenador).
 
+## Banner
+
+[Banner_Sentinela_80x120_v10_oficial.pdf](https://github.com/user-attachments/files/36359579/Banner_Sentinela_80x120_v10_oficial.pdf)
+
+## Tabela de Pinos ESP32-S3
+
+Divisão de pinos Final x Ideal. A tabela Final corresponde a pinagem do projeto atual e da programação presente nesse repositório, porém a tabela ideal, corresponde a uma nova analise da divisão dos pinos de forma que todos os componentes do painel SENTINELA sejam utilizados de forma organizada e sem falta de pinos. 
+
+[ESP32S3_Pinagem_Sentinela.xlsx](https://github.com/user-attachments/files/36359624/ESP32S3_Pinagem_Sentinela.xlsx)
+
 ## Licença
 
 Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
