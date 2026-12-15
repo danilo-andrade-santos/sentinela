@@ -3,10 +3,9 @@
 Monitoramento preditivo para torno mecânico, com ESP32-S3.
 TCC da ETEC Lauro Gomes · Protótipo · 100% offline
 
-<!--
-FOTO DO PROJETO (opcional): coloque a imagem na pasta "imagens" do repositório e tire as setas deste comentário.
-![Painel SENTINELA instalado no torno](imagens/foto_painel.webp)
--->
+<img height="520" alt="iii_feira_unifesp" src="https://github.com/user-attachments/assets/0a535d71-1ef8-4cb7-ae9d-82542f13963d" />
+<img height="520" alt="apresentacao_sentinela" src="https://github.com/user-attachments/assets/2b1ee065-ca67-4866-b9c6-ec0bef13c209" />
+
 
 ## A pergunta do projeto
 
@@ -25,7 +24,7 @@ O projeto é aberto, reprogramável e de baixo custo. Acompanha todo o caminho d
 - **Sinalização visual:** alertas na tela, na fita de LEDs e no site, sem sirenes na oficina.
 - **Caixa IP65:** eletrônica vedada contra poeira e respingos, com fonte de 5 V / 3 A e interruptor.
 
-## O que o painel mede
+## O que o painel mede:
 
 | Sensor / módulo | O que faz |
 |---|---|
@@ -51,7 +50,7 @@ O projeto é aberto, reprogramável e de baixo custo. Acompanha todo o caminho d
 - **Servidor web:** o site fica no cartão SD e é servido pelo Wi-Fi do painel, para até 2 acessos ao mesmo tempo. Os dados são atualizados a cada 0,5 s.
 - **Calculadora de oficina:** conicidade, usinagem e RPM. Roda no celular, sem internet.
 
-## Estrutura do repositório
+## Estrutura do repositório:
 
 ```
 sentinela/
@@ -79,13 +78,13 @@ sentinela/
 2. Copiar **o conteúdo** da pasta `Copia_SD_TCC_7_1` para a raiz do cartão. As páginas ficam na raiz, e `docs`, `images` e `Registro` ficam como pastas.
 3. Os nomes dos arquivos precisam ficar iguais. O site usa o caminho do arquivo no cartão como endereço.
 
-O arquivo `docs/codigo_esp32.zip`, usado pelo botão de download do site, não está neste repositório. Para gerá-lo, basta compactar a pasta do firmware (`RetroffittingTCC_7_1`).
+O arquivo `docs/codigo_esp32.zip`, usado pelo botão de download do site, não contém o código nesse repositório. Para utiliza-lo corretamente é necessario transformar em .zip o código principal (`RetroffittingTCC_7_1`) e normear para (`codigo_esp32`) dentro da pasta docs.
 
 ### 2. Gravar o firmware
 
 1. Abrir o projeto da pasta `RetroffittingTCC_7_1` na IDE Arduino.
 2. Selecionar a placa ESP32-S3.
-3. Conferir nome e senha do Wi-Fi do painel no arquivo `info.h`.
+3. Conferir nome e senha do Wi-Fi (que deve conter no minimo 8 digitos) do painel no arquivo `info.h`.
 4. Compilar e gravar.
 
 ### 3. Acessar o site
@@ -100,10 +99,8 @@ O arquivo `docs/codigo_esp32.zip`, usado pelo botão de download do site, não e
 - [Resumos estendidos (PDF)](Copia_SD_TCC_7_1/docs/resumos_estendidos.pdf)
 - Registros dos testes práticos: pasta `Copia_SD_TCC_7_1/Registro`
 
-<!--
-VÍDEO (opcional): arraste o vídeo para o editor do README no site do GitHub (limite de cerca de 10 MB),
-ou coloque aqui uma imagem clicável que leva ao vídeo no YouTube.
--->
+<img height="310" alt="foto_interna_sentinela" src="https://github.com/user-attachments/assets/233eacdd-d063-4903-a0ee-486b62e4fd04" /><img height="310" alt="foto_sentinela_fechado" src="https://github.com/user-attachments/assets/cbf47c9e-9e8a-4d96-a311-c3652db216e6" />
+
 
 ## Observações
 
@@ -118,8 +115,8 @@ ou coloque aqui uma imagem clicável que leva ao vídeo no YouTube.
 
 ## Equipe
 
-- Integrantes: *(escrever os nomes)*
-- Orientadores: *(escrever os nomes)*
+- Integrantes: Danilo Andrade Santos, Gabriel Nunes da Silva, Livia Santana
+- Orientadores: João Meire, Luiz Carlos (Coordenador).
 
 ## Licença
 
