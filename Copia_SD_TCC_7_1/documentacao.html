@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Documentação — SENTINELA</title>
+<meta name="description" content="Documentação técnica, TCC em PDF e código-fonte do projeto SENTINELA — TCC ETEC Lauro Gomes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER (idêntico em todas as páginas) ============ -->
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13"></circle>
+        <circle cx="16" cy="16" r="4" fill="currentColor" stroke="none" style="color:var(--accent-green)"></circle>
+      </svg>
+      <span class="brand-text">SENTINEL<span class="brand-accent">A</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#projeto">O Projeto</a>
+      <a href="index.html#equipe">Equipe &amp; Orientadores</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="documentacao.html">Documentação</a>
+      <a href="supervisorio.html" class="nav-locked">🔒 Supervisório</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="doc-main container">
+  <p class="eyebrow">Documentação</p>
+  <h1 class="page-title">SENTINELA — Documentação Técnica</h1>
+  <p class="page-lead">
+    As soluções comerciais de manutenção preditiva costumam ser fechadas e caras. O SENTINELA
+    é uma alternativa aberta, reprogramável e de baixo custo, que acompanha todo o caminho do
+    dado, da leitura do sensor ao gráfico no celular. Aqui estão os documentos, a arquitetura
+    e a lista de componentes do projeto.
+  </p>
+
+  <!-- Destaque: TCC em PDF -->
+  <div class="tcc-card">
+    <svg class="tcc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M6 2h9l5 5v15H6z"></path>
+      <path d="M15 2v5h5"></path>
+      <path d="M9 13h6M9 17h6"></path>
+    </svg>
+    <div>
+      <h3>TCC — Monografia do Projeto</h3>
+      <p>Monografia completa do SENTINELA em PDF, com o desenvolvimento do projeto, a
+      metodologia e os resultados do TCC da ETEC Lauro Gomes.</p>
+    </div>
+    <a href="docs/tcc_completo.pdf" class="btn btn-primary" download="TCC_SENTINELA.pdf">Baixar TCC (PDF)</a>
+  </div>
+
+  <!-- Central de Downloads -->
+  <h2 class="section-title" style="font-size:1.3rem;">Central de Downloads</h2>
+  <div class="download-grid um-item">
+    <div class="download-card">
+      <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <path d="M9 4v16M9 8h4M9 12h4M9 16h4"></path>
+      </svg>
+      <div class="download-info">
+        <h4>Código-Fonte ESP32</h4>
+        <span>ZIP</span>
+      </div>
+      <a href="docs/codigo_esp32.zip" class="btn btn-ghost" download="codigo_esp32.zip">Baixar</a>
+    </div>
+    <div class="download-card">
+      <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M6 2h9l5 5v15H6z"></path>
+        <path d="M15 2v5h5"></path>
+        <path d="M9 13h6M9 17h6"></path>
+      </svg>
+      <div class="download-info">
+        <h4>Resumos Estendidos</h4>
+        <span>PDF · artigos das feiras</span>
+      </div>
+      <a href="docs/resumos_estendidos.pdf" class="btn btn-ghost" download="Resumos_Estendidos_SENTINELA.pdf">Baixar</a>
+    </div>
+    <div class="download-card">
+      <svg class="download-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+        <path d="M3 10h18M3 15h18M9 4v16"></path>
+      </svg>
+      <div class="download-info">
+        <h4>Registros Gerais</h4>
+        <span>CSV · um arquivo por sessão</span>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnRegistros">Ver arquivos</button>
+    </div>
+    <div class="registros-box" id="registrosBox" hidden></div>
+  </div>
+
+  <!-- Retrofit não invasivo -->
+  <h2 class="section-title" style="font-size:1.3rem;">Retrofit Não Invasivo</h2>
+  <ul class="doc-list">
+    <li><strong>Só observa:</strong> nenhum módulo atua sobre o torno, nem comanda contatores ou o acionamento.</li>
+    <li><strong>Torno intocado:</strong> instalado no Romi IMOR PRN-320 sem alterar a parte elétrica ou mecânica.</li>
+    <li><strong>Sinalização visual:</strong> alertas na tela, na fita de LEDs e no site, sem sirenes na oficina.</li>
+    <li><strong>Caixa IP65:</strong> eletrônica vedada contra poeira e respingos, com fonte de 5 V / 3 A e interruptor.</li>
+  </ul>
+
+  <!-- Computação na borda -->
+  <h2 class="section-title" style="font-size:1.3rem;">Computação na Borda: Software &amp; IHM</h2>
+  <ul class="doc-list">
+    <li><strong>Dois núcleos:</strong> com FreeRTOS, o Core 1 lê os sensores e o Core 0 cuida da IHM, do datalogger e do site.</li>
+    <li><strong>IHM com +250 telas:</strong> encoder e três botoeiras: verde entra, vermelha volta, amarela vai ao início.</li>
+    <li><strong>Estado resumido:</strong> fita de 10 LEDs mostra cada sensor, e o OLED de 0,96" guarda as últimas falhas.</li>
+    <li><strong>Datalogger:</strong> um único .csv no cartão SD, gravado a cada 3 s com data e hora do RTC.</li>
+    <li><strong>Servidor web:</strong> site no cartão SD, via Wi-Fi do painel (até 2 acessos), atualizado a cada 0,5 s.</li>
+  </ul>
+
+  <!-- Sensores e módulos -->
+  <h2 class="section-title" style="font-size:1.3rem;">Sensores &amp; Módulos</h2>
+  <ul class="doc-list">
+    <li><strong>ESP32-S3</strong> — microcontrolador dual-core com Wi-Fi que processa tudo na borda.</li>
+    <li><strong>PZEM-004T</strong> — tensão, corrente, potência, consumo, frequência e fator de potência do motor.</li>
+    <li><strong>2x ZMPT101B</strong> — medem tensão alternada com isolamento por transformador.</li>
+    <li><strong>ADXL345</strong> — acelerômetro de 3 eixos: pico, RMS de aceleração e RMS de velocidade.</li>
+    <li><strong>Sensor Hall</strong> — rotação (RPM) do eixo-árvore.</li>
+    <li><strong>Termopar tipo K</strong> — temperatura do torno.</li>
+    <li><strong>INA219</strong> — tensão, corrente e potência em corrente contínua.</li>
+    <li><strong>DHT11 e MQ-2</strong> — temperatura, umidade, fumaça e gases dentro do painel.</li>
+    <li><strong>VL53L0X</strong> — distância por tempo de voo (ToF), com laser infravermelho.</li>
+    <li><strong>RTC DS3231</strong> — data e hora exatas de cada registro.</li>
+    <li><strong>Fita de 10 LEDs</strong> — estado resumido de cada sensor.</li>
+    <li><strong>Displays</strong> — LCD gráfico 128×64 (IHM principal) e OLED 0,96" (últimas falhas).</li>
+  </ul>
+
+  <!-- Feito para aprender -->
+  <h2 class="section-title" style="font-size:1.3rem;">Feito para Aprender</h2>
+  <ul class="doc-list">
+    <li><strong>Arquitetura aberta:</strong> firmware em C/C++ na IDE Arduino, com código-fonte para download acima.</li>
+    <li><strong>Expansível:</strong> uma mini protoboard no painel recebe novos componentes, e o firmware é reprogramável.</li>
+    <li><strong>Ferramenta de oficina:</strong> calculadora de conicidade, usinagem e RPM que roda no celular, sem internet.</li>
+  </ul>
+
+  <!-- Modelo de negócio -->
+  <h2 class="section-title" style="font-size:1.3rem;">Próximos Passos</h2>
+  <ul class="doc-list">
+    <li><strong>Preparo para TinyML:</strong> dados salvos em formato pronto para treinar IA de predição de falhas.</li>
+    <li><strong>Expansão futura:</strong> alertas na nuvem via Wi-Fi/MQTT (Telegram) e outras máquinas via ESP-NOW.</li>
+  </ul>
+
+  <!-- Grade de fotos do projeto -->
+  <h2 class="section-title" style="font-size:1.3rem;">Fotos do Projeto</h2>
+  <div class="photo-grid">
+    <div class="photo-item"><img src="images/projeto_foto1.webp" alt="Foto do projeto 1" loading="lazy"></div>
+    <div class="photo-item"><img src="images/projeto_foto2.webp" alt="Foto do projeto 2" loading="lazy"></div>
+    <div class="photo-item"><img src="images/projeto_foto3.webp" alt="Foto do projeto 3" loading="lazy"></div>
+    <div class="photo-item"><img src="images/projeto_foto4.webp" alt="Foto do projeto 4" loading="lazy"></div>
+    <div class="photo-item"><img src="images/projeto_foto5.webp" alt="Foto do projeto 5" loading="lazy"></div>
+    <div class="photo-item"><img src="images/projeto_foto6.webp" alt="Foto do projeto 6" loading="lazy"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">SENTINELA — TCC ETEC Lauro Gomes · Monitoramento Preditivo Industrial · 100% offline</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

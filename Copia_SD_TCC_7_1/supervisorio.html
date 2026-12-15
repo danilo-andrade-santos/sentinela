@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Supervisório — SENTINELA</title>
+<meta name="description" content="Painel supervisório em tempo real do torno mecânico — acesso restrito.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER (idêntico em todas as páginas) ============ -->
+<header class="site-header">
+  <div class="header-inner container">
+    <a href="index.html#home" class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13"></circle>
+        <circle cx="16" cy="16" r="4" fill="currentColor" stroke="none" style="color:var(--accent-green)"></circle>
+      </svg>
+      <span class="brand-text">SENTINEL<span class="brand-accent">A</span></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#projeto">O Projeto</a>
+      <a href="index.html#equipe">Equipe &amp; Orientadores</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="documentacao.html">Documentação</a>
+      <a href="supervisorio.html" class="nav-locked">🔒 Supervisório</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ Trava de acesso ============ -->
+<div class="lock-modal" id="lockModal">
+  <div class="lock-box">
+    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    <h2>Acesso Restrito</h2>
+    <p>Digite a senha da oficina para abrir o supervisório.</p>
+    <input type="password" id="lockPassword" placeholder="Senha" autocomplete="off">
+    <button class="btn btn-primary btn-block" onclick="tentarDesbloquear()">Entrar</button>
+    <p class="lock-error" id="lockError" hidden>Senha incorreta. Tente novamente.</p>
+  </div>
+</div>
+
+<!-- ============ Conteúdo do supervisório (revelado após a senha) ============ -->
+<main class="supervisorio-main container" id="supervisorioContent" hidden>
+  <div class="sup-topbar">
+    <div class="sup-status">
+      <span class="status-dot" id="connDot"></span>
+      <span id="connText">Conectando...</span>
+    </div>
+    <div class="sup-updated">Última atualização (RTC): <span id="lastUpdate">--</span> · ciclo de 0,5 s</div>
+  </div>
+
+  <p class="sup-nota">Cada variável tem a sua própria tabela. Mínimo e máximo são contados desde que esta página foi aberta.</p>
+
+  <!-- Os painéis e as tabelas são criados dinamicamente pelo script.js
+       a partir da lista SENSORES. -->
+  <div id="categoriesRoot"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">SENTINELA — TCC ETEC Lauro Gomes · Monitoramento Preditivo Industrial · 100% offline</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
