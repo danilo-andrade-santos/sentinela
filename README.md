@@ -112,6 +112,10 @@ O arquivo `docs/codigo_esp32.zip`, usado pelo botão de download do site, não c
 
 - **Preparo para TinyML:** os dados já são salvos em formato pronto para treinar uma IA de predição de falhas.
 - **Expansão:** alertas na nuvem via Wi-Fi/MQTT (Telegram) e ligação com outras máquinas via ESP-NOW.
+- **Comando Elétrico do Torno:** atuação direta dos contatores do sentinela no comando elétrico para ligar e desligar o torno conforme o diagrama abaixo, seguindo a norma NR10 (KEx Representa o "Contator Eletrônico" do Sentinela):
+
+<img width="400" alt="Sentinela_Comando_Eletrico" src="https://github.com/user-attachments/assets/8e1d827d-c259-4c9a-bcc0-fd7b9b833013" />
+
 
 ## Equipe
 
